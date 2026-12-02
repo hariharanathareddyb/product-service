@@ -5,11 +5,20 @@
   "cpu": "256",
   "memory": "1024",
   "executionRoleArn": "arn:aws:iam::200090082080:role/ProductServiceEcsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::200090082080:role/ProductServiceEcsTaskRole",
   "containerDefinitions": [
     {
       "name": "product-service",
       "image": "200090082080.dkr.ecr.ap-southeast-2.amazonaws.com/product-service:latest",
       "essential": true,
+      "environment": [
+        { "name": "DB_HOST", "value": "database-2.cluster-cp0iqiowq04j.ap-southeast-2.rds.amazonaws.com" },
+        { "name": "DB_PORT", "value": "5432" },
+        { "name": "DB_NAME", "value": "productdb" },
+        { "name": "DB_USERNAME", "value": "postgres" },
+        { "name": "AWS_REGION", "value": "ap-southeast-2" },
+        { "name": "CACHE_TYPE", "value": "simple" }
+      ],
       "portMappings": [
         {
           "containerPort": 8080,
