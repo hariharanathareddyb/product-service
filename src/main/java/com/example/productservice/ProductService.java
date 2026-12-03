@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,9 +12,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class ProductService {
     private final ProductRepository repository;
+    private final ApplicationEventPublisher events;
 
-    public ProductService(ProductRepository repository) {
+    public ProductService(ProductRepository repository, ApplicationEventPublisher events) {
         this.repository = repository;
+        this.events = events;
     }
 
     @Cacheable("products")
@@ -39,7 +42,9 @@ public class ProductService {
         Product product = repository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
         product.setName(changes.getName());
         product.setPrice(changes.getPrice());
-        return repository.save(product);
+        Product saved = repository.save(product);
+        events.publishEvent(ProductUpdated.from(saved));
+        return saved;
     }
 
     @Transactional

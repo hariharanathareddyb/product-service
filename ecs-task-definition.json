@@ -20,7 +20,9 @@
         { "name": "CACHE_TYPE", "value": "redis" },
         { "name": "REDIS_HOST", "value": "product-service-cache-001.product-service-cache.mnblxf.apse2.cache.amazonaws.com" },
         { "name": "REDIS_PORT", "value": "6379" },
-        { "name": "REDIS_SSL", "value": "true" }
+        { "name": "REDIS_SSL", "value": "true" },
+        { "name": "SQS_ENABLED", "value": "true" },
+        { "name": "SQS_QUEUE_URL", "value": "https://sqs.ap-southeast-2.amazonaws.com/200090082080/product-events-retry-lab" }
       ],
       "portMappings": [
         {
