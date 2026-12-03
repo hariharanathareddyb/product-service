@@ -22,6 +22,7 @@
         { "name": "REDIS_PORT", "value": "6379" },
         { "name": "REDIS_SSL", "value": "true" },
         { "name": "SQS_ENABLED", "value": "true" },
+        { "name": "SQS_CONSUMER_ENABLED", "value": "true" },
         { "name": "SQS_QUEUE_URL", "value": "https://sqs.ap-southeast-2.amazonaws.com/200090082080/product-events-retry-lab" }
       ],
       "portMappings": [
